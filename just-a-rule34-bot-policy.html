@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a Rule 34 Bot - Policy</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #0f0015, #1a001a);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        header {
+            background: rgba(147, 112, 219, 0.15);
+            padding: 50px 20px;
+            border-bottom: 3px solid #9370db;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 3em;
+            color: #9370db;
+            text-shadow: 0 0 15px rgba(147, 112, 219, 0.6);
+        }
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .lang-switch button {
+            background: #9370db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(147, 112, 219, 0.5);
+            transition: all 0.3s;
+        }
+        .lang-switch button:hover {
+            background: #ba55d3;
+            transform: scale(1.05);
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(20, 20, 30, 0.9);
+            border-radius: 12px;
+            border: 1px solid #9370db;
+            box-shadow: 0 0 25px rgba(147, 112, 219, 0.3);
+        }
+        h2 {
+            color: #ba55d3;
+            border-bottom: 2px solid #9370db;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin: 12px 0;
+            font-size: 1.1em;
+        }
+        .warning {
+            background: rgba(220, 20, 60, 0.15);
+            border: 2px solid #dc143c;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            color: #ffcccc;
+        }
+        code {
+            background: #2a2a3a;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            font-size: 0.95em;
+            border-top: 1px solid #444;
+            margin-top: 50px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switch">
+        <button id="langBtn" onclick="toggleLanguage()">Switch to Português</button>
+    </div>
+
+    <header>
+        <h1>Just a Rule 34 Bot</h1>
+        <p>Adult content lookup bot for Discord</p>
+    </header>
+
+    <div class="container" id="en-content">
+        <h2>Usage Policy and Terms</h2>
+        
+        <p>This bot is designed to fetch content from public Rule 34 websites (adult parodies of fictional characters) exclusively in NSFW Discord channels. Use is restricted to users 18 years of age or older.</p>
+
+        <h2>Main Features</h2>
+        <ul>
+            <li>Main command: <code>!r34 [tags] [optional quantity]</code></li>
+            <li>Valid examples:
+                <ul>
+                    <li><code>!r34 futanari 20</code></li>
+                    <li><code>!r34 overwatch mercy video 10</code></li>
+                    <li><code>!r34 big_breasts anal</code> (sends 1 item by default)</li>
+                </ul>
+            </li>
+            <li>Maximum per request: 30 items (to prevent flooding and Discord rate limits)</li>
+            <li>Content sourced directly from rule34.xxx public API (using user-provided authentication)</li>
+            <li>Random selection with pagination for better variety</li>
+        </ul>
+
+        <h2>Restrictions and Responsibilities</h2>
+        <ul>
+            <li>The bot must only be used in channels marked as NSFW on Discord.</li>
+            <li>It is strictly prohibited to request or share content involving minors, extreme violence, or any material illegal under Brazilian and international laws.</li>
+            <li>The developer does not store, host, or distribute content — only redirects links from the original source.</li>
+            <li>Misuse may result in bot removal from the server or API key suspension by the provider.</li>
+        </ul>
+
+        <div class="warning">
+            <strong>Legal Notice</strong><br>
+            This bot is intended exclusively for users 18 years of age or older. Access by minors or in jurisdictions where such content is prohibited is the sole responsibility of the user. The developer is not liable for misuse, violations of Discord's terms of service, or any legal consequences arising from content access.
+        </div>
+
+        <h2>Usage Recommendations</h2>
+        <ul>
+            <li>Avoid excessive commands in short periods to prevent triggering Discord or API limits.</li>
+            <li>Use specific tags for more relevant and varied results.</li>
+            <li>If the bot becomes unavailable, check API connectivity or restart manually.</li>
+        </ul>
+
+        <p style="text-align: center; margin-top: 40px; color: #ba55d3; font-style: italic;">
+            Developed for responsible adult entertainment.
+        </p>
+    </div>
+
+    <!-- Conteúdo em Português (escondido inicialmente) -->
+    <div class="container hidden" id="pt-content">
+        <h2>Política de Uso e Termos</h2>
+        
+        <p>Este bot foi desenvolvido para fornecer conteúdo de sites públicos de Rule 34 (paródias adultas de personagens fictícios) exclusivamente em canais NSFW do Discord. O uso é restrito a usuários maiores de 18 anos.</p>
+
+        <h2>Funcionalidades Principais</h2>
+        <ul>
+            <li>Comando principal: <code>!r34 [tags] [quantidade opcional]</code></li>
+            <li>Exemplos válidos:
+                <ul>
+                    <li><code>!r34 futanari 20</code></li>
+                    <li><code>!r34 overwatch mercy video 10</code></li>
+                    <li><code>!r34 big_breasts anal</code> (envia 1 item por padrão)</li>
+                </ul>
+            </li>
+            <li>Limite máximo por solicitação: 30 itens (para evitar flood e rate limits do Discord)</li>
+            <li>Conteúdo obtido diretamente da API pública do rule34.xxx (com autenticação do usuário)</li>
+            <li>Seleção aleatória com paginação para maior variedade</li>
+        </ul>
+
+        <h2>Restrições e Responsabilidades</h2>
+        <ul>
+            <li>O bot só deve ser utilizado em canais configurados como NSFW no Discord.</li>
+            <li>É expressamente proibido solicitar ou compartilhar conteúdo que envolva menores de idade, violência extrema, ou qualquer material ilegal conforme as leis brasileiras e internacionais.</li>
+            <li>O desenvolvedor não armazena, hospeda nem distribui conteúdo — apenas redireciona links da fonte original.</li>
+            <li>O uso indevido pode resultar em banimento do bot no servidor ou suspensão da chave API pelo provedor.</li>
+        </ul>
+
+        <div class="warning">
+            <strong>Aviso Legal</strong><br>
+            Este bot é destinado exclusivamente a maiores de 18 anos. Qualquer acesso por menores ou em jurisdições onde o conteúdo for proibido é de responsabilidade exclusiva do usuário. O desenvolvedor não se responsabiliza por uso inadequado, violações de termos de serviço do Discord ou consequências legais decorrentes do acesso ao conteúdo.
+        </div>
+
+        <h2>Recomendações de Uso</h2>
+        <ul>
+            <li>Evite comandos excessivos em curto período para não acionar limites do Discord ou da API.</li>
+            <li>Utilize tags específicas para resultados mais relevantes e variados.</li>
+            <li>Em caso de indisponibilidade, verifique a conexão da API ou reinicie o bot manualmente.</li>
+        </ul>
+
+        <p style="text-align: center; margin-top: 40px; color: #ba55d3; font-style: italic;">
+            Desenvolvido para entretenimento adulto responsável.
+        </p>
+    </div>
+
+    <footer>
+        Last updated: March 2026 | Just a Rule 34 Bot
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const en = document.getElementById('en-content');
+            const pt = document.getElementById('pt-content');
+            const btn = document.getElementById('langBtn');
+
+            if (en.classList.contains('hidden')) {
+                en.classList.remove('hidden');
+                pt.classList.add('hidden');
+                btn.textContent = 'Switch to Português';
+                document.title = 'Just a Rule 34 Bot - Policy';
+                document.documentElement.lang = 'en';
+            } else {
+                en.classList.add('hidden');
+                pt.classList.remove('hidden');
+                btn.textContent = 'Switch to English';
+                document.title = 'Just a Rule 34 Bot - Política de Uso';
+                document.documentElement.lang = 'pt-BR';
+            }
+        }
+    </script>
+</body>
+</html>
